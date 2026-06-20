@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #004343;
+  --color-on-tertiary-fixed-variant: #6c391c;
+  --color-on-tertiary: #ffffff;
+  --color-primary-container: #005c5c;
+  --color-status-success: #10B981;
+  --color-on-secondary: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-border-subtle: #E5E7EB;
+  --color-surface-tint: #1a6969;
+  --color-secondary-fixed: #e1e3e4;
+  --color-on-tertiary-fixed: #341100;
+  --color-status-warning: #F59E0B;
+  --color-tertiary-fixed: #ffdbcb;
+  --color-on-tertiary-container: #ffb48e;
+  --color-error: #ba1a1a;
+  --color-on-primary-fixed: #002020;
+  --color-status-error: #EF4444;
+  --color-inverse-on-surface: #eaf1ff;
+  --color-surface-container: #e6eeff;
+  --color-status-pending: #9CA3AF;
+  --color-tertiary-container: #7a4426;
+  --color-secondary-fixed-dim: #c4c7c8;
+  --color-outline-variant: #bec9c8;
+  --color-surface-card: #FFFFFF;
+  --color-surface-container-highest: #d9e3f6;
+  --color-on-primary: #ffffff;
+  --color-surface-dim: #d0dbed;
+  --color-on-surface-variant: #3f4948;
+  --color-primary-fixed: #a8efee;
+  --color-surface-container-high: #dee9fc;
+  --color-status-info: #3B82F6;
+  --color-inverse-surface: #27313f;
+  --color-on-error: #ffffff;
+  --color-secondary: #5c5f60;
+  --color-on-secondary-fixed: #191c1d;
+  --color-on-surface: #121c2a;
+  --color-surface-bright: #f8f9ff;
+  --color-surface: #f8f9ff;
+  --color-tertiary-fixed-dim: #ffb691;
+  --color-primary-fixed-dim: #8cd3d2;
+  --color-on-error-container: #93000a;
+  --color-inverse-primary: #8cd3d2;
+  --color-outline: #6f7979;
+  --color-on-background: #121c2a;
+  --color-on-primary-container: #8bd2d1;
+  --color-surface-container-low: #eff4ff;
+  --color-error-container: #ffdad6;
+  --color-background: #f8f9ff;
+  --color-tertiary: #5e2e12;
+  --color-secondary-container: #dee0e1;
+  --color-on-secondary-container: #606364;
+  --color-on-secondary-fixed-variant: #444748;
+  --color-surface-variant: #d9e3f6;
+  --color-on-primary-fixed-variant: #004f4f;
+
+  --spacing-gutter: 24px;
+  --spacing-stack-lg: 24px;
+  --spacing-stack-md: 16px;
+  --spacing-margin-mobile: 16px;
+  --spacing-container-max: 1440px;
+  --spacing-stack-sm: 8px;
+  --spacing-margin-desktop: 40px;
+
+  --font-label-md: "Inter", sans-serif;
+  --font-headline-lg: "Inter", sans-serif;
+  --font-body-sm: "Inter", sans-serif;
+  --font-label-sm: "Inter", sans-serif;
+  --font-body-md: "Inter", sans-serif;
+  --font-headline-md: "Inter", sans-serif;
+  --font-headline-sm: "Inter", sans-serif;
+  --font-body-lg: "Inter", sans-serif;
+}
+
+@utility text-label-md { font-size: 14px; line-height: 16px; font-weight: 600; }
+@utility text-headline-lg { font-size: 32px; line-height: 40px; letter-spacing: -0.02em; font-weight: 700; }
+@utility text-body-sm { font-size: 14px; line-height: 20px; font-weight: 400; }
+@utility text-label-sm { font-size: 12px; line-height: 16px; font-weight: 500; }
+@utility text-body-md { font-size: 16px; line-height: 24px; font-weight: 400; }
+@utility text-headline-md { font-size: 24px; line-height: 32px; letter-spacing: -0.01em; font-weight: 600; }
+@utility text-headline-sm { font-size: 20px; line-height: 28px; font-weight: 600; }
+@utility text-body-lg { font-size: 18px; line-height: 28px; font-weight: 400; }
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+  }
+}
+
+.ambient-shadow { box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05); }
+.rating-btn.active { background-color: var(--color-primary-container); color: white; border-color: var(--color-primary-container); }

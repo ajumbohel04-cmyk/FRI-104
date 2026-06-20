@@ -1,0 +1,182 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id         String   @id @default(uuid())
+  name       String
+  email      String   @unique
+  password   String
+  role       String   // e.g., "ADMIN_HR", "KARYAWAN", "MANAGER", "MANAJEMEN"
+  employeeId String?  @unique
+  employee   Employee? @relation(fields: [employeeId], references: [id])
+  status     String   @default("ACTIVE")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  auditLogs  AuditLog[]
+}
+
+model Employee {
+  id             String   @id @default(uuid())
+  employeeNumber String   @unique
+  name           String
+  email          String   @unique
+  positionId     String?
+  position       Position? @relation(fields: [positionId], references: [id])
+  unitId         String?
+  unit           Unit?     @relation(fields: [unitId], references: [id])
+  managerId      String?
+  manager        Employee? @relation("ManagerSubordinates", fields: [managerId], references: [id])
+  subordinates   Employee[] @relation("ManagerSubordinates")
+  status         String   @default("ACTIVE")
+  user           User?
+  
+  // Relations for Assessment
+  assessmentsGiven    Assessment[] @relation("Rater")
+  assessmentsReceived Assessment[] @relation("Employee")
+  raterAssignmentsRater    RaterAssignment[] @relation("RaterAssignmentRater")
+  raterAssignmentsEmployee RaterAssignment[] @relation("RaterAssignmentEmployee")
+  scoreResults        ScoreResult[]
+}
+
+model Unit {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  employees   Employee[]
+}
+
+model Position {
+  id        String   @id @default(uuid())
+  name      String
+  level     Int      @default(1)
+  employees Employee[]
+}
+
+model AssessmentPeriod {
+  id        String   @id @default(uuid())
+  name      String
+  startDate DateTime
+  endDate   DateTime
+  status    String   @default("INACTIVE") // ACTIVE, INACTIVE, CLOSED
+  
+  assessments       Assessment[]
+  raterAssignments  RaterAssignment[]
+  scoreResults      ScoreResult[]
+}
+
+model AkhlakValue {
+  id          String   @id @default(uuid())
+  name        String   @unique // Amanah, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif
+  description String?
+  indicators  Indicator[]
+  scoreResults ScoreResult[]
+}
+
+model Indicator {
+  id            String   @id @default(uuid())
+  statement     String
+  weight        Float    @default(1.0)
+  status        String   @default("ACTIVE")
+  
+  akhlakValueId String
+  akhlakValue   AkhlakValue @relation(fields: [akhlakValueId], references: [id])
+  
+  assessmentAnswers AssessmentAnswer[]
+}
+
+model RaterAssignment {
+  id         String   @id @default(uuid())
+  raterType  String   // SELF, PEER, SUBORDINATE, SUPERIOR
+  
+  periodId   String
+  period     AssessmentPeriod @relation(fields: [periodId], references: [id])
+  
+  employeeId String
+  employee   Employee @relation("RaterAssignmentEmployee", fields: [employeeId], references: [id])
+  
+  raterId    String
+  rater      Employee @relation("RaterAssignmentRater", fields: [raterId], references: [id])
+
+  @@unique([periodId, employeeId, raterId])
+}
+
+model Assessment {
+  id         String   @id @default(uuid())
+  raterType  String   // SELF, PEER, SUBORDINATE, SUPERIOR
+  status     String   @default("DRAFT") // DRAFT, SUBMITTED
+  submittedAt DateTime?
+
+  periodId   String
+  period     AssessmentPeriod @relation(fields: [periodId], references: [id])
+  
+  employeeId String
+  employee   Employee @relation("Employee", fields: [employeeId], references: [id])
+  
+  raterId    String
+  rater      Employee @relation("Rater", fields: [raterId], references: [id])
+
+  answers    AssessmentAnswer[]
+
+  @@unique([periodId, employeeId, raterId])
+}
+
+model AssessmentAnswer {
+  id           String   @id @default(uuid())
+  score        Int
+  comment      String?
+
+  assessmentId String
+  assessment   Assessment @relation(fields: [assessmentId], references: [id])
+  
+  indicatorId  String
+  indicator    Indicator  @relation(fields: [indicatorId], references: [id])
+
+  @@unique([assessmentId, indicatorId])
+}
+
+model ScoreResult {
+  id          String   @id @default(uuid())
+  akhlakScore Float?
+  finalScore  Float?
+  category    String?
+
+  periodId    String
+  period      AssessmentPeriod @relation(fields: [periodId], references: [id])
+  
+  employeeId  String
+  employee    Employee @relation(fields: [employeeId], references: [id])
+  
+  akhlakValueId String?
+  akhlakValue   AkhlakValue? @relation(fields: [akhlakValueId], references: [id])
+
+  @@unique([periodId, employeeId, akhlakValueId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  status    String   @default("UNREAD") // UNREAD, READ
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  action      String
+  module      String
+  description String
+  createdAt   DateTime @default(now())
+  
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id])
+}
